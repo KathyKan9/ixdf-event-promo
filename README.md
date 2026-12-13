@@ -4,122 +4,70 @@
 
 ## 中文
 
-这是为 **IxDF Local Leaders（地方小组负责人）** 设计的 Codex 技能。提供活动链接，就能为你的小组准备 LinkedIn 英文文案和品牌海报，也可以将资料归档到 Obsidian。
+**一个 IxDF 活动链接，两张宣传图。** 这款 Codex 技能帮助 IxDF Local Leaders（地方小组负责人）制作 LinkedIn 竖版海报和 IxDF 活动页横幅。
 
-### 先确认主办小组
+### 如何使用
 
-每次开始为新活动做宣传时，Codex 都会先问你一个问题。
-
-> 这场活动由哪个 IxDF 地方小组主办？请告诉我城市、地区或小组全名。
-
-你可以回答“London”或“IxDF London”。如果你已经在请求中写明了小组，Codex 会直接向你确认。等你回复后，它才会打开活动链接并开始制作。
-
-例如，IxDF London 主办一场线上活动时，文案和海报会把 **IxDF London** 写在主办方的位置，活动地点则按活动页面标注为线上。修改同一场活动的文案时，无需重复回答。
-
-### 在 Codex 中使用
-
-安装技能后，可以这样开始。
+在 Codex 中粘贴活动链接，并输入以下提示词。
 
 ```text
-请用 $ixdf-event-promo 为这场活动写一篇 LinkedIn 英文帖文，
-制作一张品牌海报，并将两者归档到我的 Obsidian。
-
+请用 $ixdf-event-promo 为这场活动制作海报和横幅。
 [粘贴 IxDF 活动链接]
 ```
 
-如果只需要文案，直接说明即可。默认使用英式英语。
+每场新活动开始前，Codex 都会先问你一个问题。
 
-### 你会得到什么
+> 这场活动由哪个 IxDF 地方小组主办？请告诉我城市、地区或小组全名。
 
-- **LinkedIn 文案**。根据活动页面核对日期、起止时间、时区、地点或线上平台、费用及会员要求，保留完整报名链接。
-- **品牌海报**。使用小组提供的 IxDF 原版标志和品牌规范，检查排版与活动信息后，交付 PNG 和可编辑的 SVG 源文件。
-- **Obsidian 笔记（可选）**。每场活动一篇笔记，记录主办小组、活动链接、文案、图片和发布状态。
+如果你已写明小组名称，Codex 会请你确认。收到回复后，它会读取活动页，核对标题、日期、时间、时区和地点。主办小组与活动地点会分开处理。修改同一场活动的图片时，无需重复确认小组。
 
-默认只生成草稿。只有负责人明确要求时，才会执行发布或定时发布。归档草稿不代表活动帖文已经发布。
+### 你会收到两张 PNG 图片
 
-### 使用前准备
+| 图片 | 默认尺寸 | 画面重点 |
+| --- | --- | --- |
+| LinkedIn 竖版海报 | 1080 × 1350 像素（4:5） | 突出主题、主视觉、主办小组和参加活动所需的信息，方便在手机上阅读。 |
+| IxDF 官网横幅 | 1920 × 720 像素（8:3） | 为宽屏重新编排标题、小组名称和插画，给页面裁切留出空间。报名由活动页承接。 |
 
-Codex 需要能访问活动页面。制作海报时，请提供小组的品牌规范、原版标志和可用的设计模板。技能会遵循当前项目的文件整理规则。
+两张图共用同一套视觉元素，分别排版。比如一场咖啡交流会，竖版海报可以把咖啡壶插画放在标题下方，底部列出时间和地点。横幅则可以把标题放在左侧，插画移到右侧。
 
-如需归档，请指定 Obsidian 知识库，并准备 Python 3。脚本只使用标准库。品牌素材和知识库由各小组自行管理，不随仓库提供。
+请提供小组使用的 IxDF 原版标志和品牌规范，或将它们放在当前项目中。如果已有模板或指定尺寸，可以随链接一并提供。技能会检查导出的图片，并返回预览和文件链接。只需要其中一张时，直接说明即可。
 
-### 仓库文件
+### 技能文件
 
-| 文件 | 用途 |
-| --- | --- |
-| [SKILL.md](SKILL.md) | 主办小组确认流程、制作要求和归档清单示例 |
-| [agents/openai.yaml](agents/openai.yaml) | Codex 中的技能名称、简介和建议提示词 |
-| [scripts/archive_event.py](scripts/archive_event.py) | 将准备好的活动资料写入 Obsidian |
-
-### 手动归档
-
-参照 [SKILL.md](SKILL.md) 准备 JSON 清单，与文案和海报放在一起。将 `local_group` 填为已确认的小组全名，例如 `IxDF London`，并用同一名称作为 `note_name` 的开头。旧清单需要补充 `local_group`。缺少小组名称时，脚本会停止，不会写入文件。
-
-在仓库根目录运行以下命令，先写入临时文件夹。
-
-```bash
-python3 scripts/archive_event.py /path/to/manifest.json --vault /path/to/staging-vault
-```
-
-检查笔记和附件后，将临时路径换成实际知识库路径再运行。笔记保存在知识库根目录，附件保存在 `Attachments/<local_group> - YYYY-MM-DD/`。重复运行时，内容相同的文件会保留。如果已有文件内容不同，脚本会在写入前停止。
+- [SKILL.md](SKILL.md) 说明小组确认、活动核实、双版式设计和导出检查流程。
+- [agents/openai.yaml](agents/openai.yaml) 定义 Codex 中的显示名称、简介和建议提示词。
 
 ## English
 
-**IxDF Event Promo** is a Codex skill for **IxDF Local Leaders**. Share a meetup link to prepare a LinkedIn caption and a branded poster for your group. You can also archive both in Obsidian.
+**One IxDF meetup link, two images.** This Codex skill helps IxDF Local Leaders create a portrait poster for LinkedIn and a wide banner for the IxDF event page.
 
-### Confirm the organising group first
+### How to use it
 
-Codex begins each new event promotion with one question.
-
-> Which IxDF Local Group is organising this event? Please share the city, region or full group name.
-
-You can reply with “London” or “IxDF London”. If you have already named the group, Codex asks you to confirm it. It waits for your reply before opening the link or preparing any materials.
-
-For example, when IxDF London hosts an online meetup, the caption and poster credit **IxDF London** as the organiser and show the online venue listed on the event page. You only need to confirm the group once per event.
-
-### Use in Codex
-
-Once the skill is installed, try this prompt.
+Paste the meetup link into Codex with a prompt like this one.
 
 ```text
-Use $ixdf-event-promo to write a LinkedIn caption and create a branded
-poster for this meetup. Archive both in my Obsidian vault.
-
+Use $ixdf-event-promo to create a poster and banner for this event.
 [Paste the IxDF meetup link here]
 ```
 
-You can also ask for just the caption. The skill uses British English by default.
+Codex asks one question before starting each new event.
 
-### What you get
+> Which IxDF Local Group is organising this event? Please share the city, region or full group name.
 
-- **LinkedIn caption.** Codex checks the date, start and end times, time zone, venue or platform, price and membership requirements against the event page and keeps the registration link intact.
-- **Branded poster.** Codex uses your group’s original IxDF logo and brand guidelines, then checks the layout and event details before delivering a PNG and an editable SVG.
-- **Optional Obsidian note.** Each event gets one note with the organising group, source link, caption, artwork and publication status.
+If you have already named the group, Codex asks you to confirm it. Once you reply, it reads the event page and checks the title, date, time, time zone and venue. It keeps the organising group separate from the location and remembers your answer for revisions to the same event.
 
-The skill prepares drafts by default. Publishing or scheduling a post requires an explicit request from the Local Leader. Archiving a draft does not mark it as published.
+### You receive two PNG images
 
-### Before you start
+| Image | Default size | Design |
+| --- | --- | --- |
+| LinkedIn poster | 1080 × 1350 px (4:5) | A portrait layout with a clear title, main visual, host group and practical details that are easy to read on a phone. |
+| IxDF website banner | 1920 × 720 px (8:3) | A wide layout with the title, group name and illustration clear of the cropping edges. The event page handles registration. |
 
-Codex needs access to the event page. For a poster, provide your group’s brand guidelines, original logo and any available design templates. The skill follows the filing conventions of the current project.
+The two images share a visual theme, with a composition designed for each format. For a coffee meetup, the poster might place a coffee pot below the title and the time and venue at the bottom. The banner could place the title on the left and the illustration on the right.
 
-For archiving, specify your Obsidian vault and have Python 3 available. The helper uses only the standard library. Each group manages its own brand assets and vault separately from this repository.
+Provide your group’s original IxDF logo and brand guidelines or keep them in the current project. You can include a template or specify different dimensions with your link. Codex checks the exported images and returns previews and file links. You can also request just one format.
 
-### Repository contents
+### Skill files
 
-| File | Purpose |
-| --- | --- |
-| [SKILL.md](SKILL.md) | Group confirmation, production instructions and an example archive manifest |
-| [agents/openai.yaml](agents/openai.yaml) | Codex display name, description and suggested prompt |
-| [scripts/archive_event.py](scripts/archive_event.py) | Saves prepared event materials to Obsidian |
-
-### Manual archiving
-
-Use the example in [SKILL.md](SKILL.md) to prepare a JSON manifest beside the caption and poster. Set `local_group` to the confirmed full name, such as `IxDF London`, and start `note_name` with the same name. Add `local_group` to older manifests. If the group is missing, the helper stops before writing any files.
-
-Run the following command from the repository root using a staging folder first.
-
-```bash
-python3 scripts/archive_event.py /path/to/manifest.json --vault /path/to/staging-vault
-```
-
-Inspect the note and attachments, then run the command again with your vault path. Notes go at the vault root and assets go under `Attachments/<local_group> - YYYY-MM-DD/`. Identical repeats are safe. If an existing file differs, the helper stops before writing.
+- [SKILL.md](SKILL.md) covers group confirmation, event details, design and export checks.
+- [agents/openai.yaml](agents/openai.yaml) defines the Codex display name, description and suggested prompt.
