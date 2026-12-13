@@ -17,6 +17,12 @@ def safe_name(value):
 def archive(manifest_path, vault):
     manifest_path = manifest_path.resolve()
     data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    group = data.get("local_group")
+    if not isinstance(group, str) or not group.strip():
+        raise ValueError("Missing local_group. Confirm the organising IxDF Local Group first.")
+    group = safe_name(group.strip())
+    if not group.startswith("IxDF ") or not group[5:].strip():
+        raise ValueError("Use the full local_group name, including the IxDF prefix.")
     for key in ("created", "event_date"):
         datetime.date.fromisoformat(data[key])
     for key in ("title", "source_url", "status", "caption_file", "note_name"):
@@ -29,11 +35,11 @@ def archive(manifest_path, vault):
     if not caption:
         raise ValueError("Caption is empty")
     note_name = safe_name(data["note_name"]) + ".md"
-    attachment_dir = Path("Attachments") / ("IxDF Shanghai - " + data["event_date"])
+    attachment_dir = Path("Attachments") / f"{group} - {data['event_date']}"
     files = {}
-    body = [f"# {data['title']}", "", f"[活动页面]({data['source_url']}) · [[References/IxDF]]", ""]
+    body = [f"# {data['title']}", "", f"{group} · [Event page]({data['source_url']}) · [[References/IxDF]]", ""]
     if data.get("published_url"):
-        body += [f"[已发布的 LinkedIn 帖子]({data['published_url']})", ""]
+        body += [f"[Published LinkedIn post]({data['published_url']})", ""]
     if data.get("notice"):
         body += [f"> {data['notice']}", ""]
     for item in data["assets"]:
@@ -45,15 +51,16 @@ def archive(manifest_path, vault):
         if target in files:
             raise ValueError(f"Duplicate asset destination: {target}")
         files[target] = content
-        label = item.get("label", "附件")
+        label = item.get("label", "Attachment")
         if item.get("embed"):
             body += [f"## {label}", "", f"![[{target.as_posix()}]]", ""]
         else:
             body += [f"[[{target.as_posix()}|{label}]]", ""]
-    body += ["## 英文文案", "", caption, ""]
+    body += ["## LinkedIn", "", caption, ""]
     properties = {
         "created": data["created"],
         "event_date": data["event_date"],
+        "local_group": group,
         "status": data["status"],
         "channel": "LinkedIn",
         "community": "[[References/IxDF]]",

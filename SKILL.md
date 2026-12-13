@@ -1,52 +1,52 @@
 ---
 name: ixdf-event-promo
-description: Turn a Kathy-provided IxDF meetup link into a British-English LinkedIn caption and branded poster, then archive both in her Obsidian vault. Use for IxDF event promotion and the agreed link-to-poster workflow.
+description: Help IxDF Local Leaders promote a meetup. Ask which IxDF Local Group is organising it before preparing a LinkedIn caption, a branded poster or an Obsidian archive from an event link.
 ---
 
 # IxDF event promotion
 
-Kathy's agreed trigger is an IxDF meetup link sent for promotion: verify the event, produce the English caption and poster, and archive them in Obsidian. This is an on-demand Codex workflow; it does not schedule monitoring or publish posts.
+## Ask about the Local Group first
 
-## Project and defaults
+For each new promotion, ask this question in the leader’s language as your first reply and wait for the answer before opening the link, drafting copy, making artwork or writing files.
 
-- Project: `/Users/kanqianqian/Library/Mobile Documents/com~apple~CloudDocs/IxDF`.
-- Read `IxDF-Media-Resources/IxDF-AI协作规则.md` there. It is the single source for durable production rules; avoid duplicating it.
-- Obsidian vault: `/Users/kanqianqian/Library/Mobile Documents/iCloud~md~obsidian/Documents/Elegant-at-any-age`. Read its `AGENTS.md` before writes. Event notes belong at the root, media under `Attachments/IxDF Shanghai - YYYY-MM-DD/`.
-- Prior visual example and editable builder: `output/ixdf-shanghai-learning-life-linkedin/`. Its 1080 × 1350 charcoal layout, lime title accent and lavender information panel are a starting point, not a restriction on future explicit requests.
-- Use the original IxDF logo from the project's media folder. Apply its guideline PDF for clear space, proportions and contrast.
-- Current request overrides defaults, including requests for text only.
+- English — “Which IxDF Local Group is organising this event? Please share the city, region or full group name.”
+- 中文 — “这场活动由哪个 IxDF 地方小组主办？请告诉我城市、地区或小组全名。”
 
-## Make the deliverables
+If the leader has already named a group in the request, confirm it directly, for example “Is IxDF London the organising group for this event?” A reply with just a city or region is enough. Add the `IxDF` prefix once and preserve the local spelling. If the name is ambiguous, clarify it with the leader.
 
-1. Read the supplied event page. Verify its title, date, start/end time, timezone, location/platform, price and membership requirements before printing those details. Preserve the supplied registration URL. Ask only for missing facts that prevent a finished result.
-2. Write a concise British-English caption in IxDF Shanghai's community voice: a concrete opening, what people will discuss or do, a welcoming close, then date/time/location/registration. Do not invent speakers, claims or agendas. Leave Zoom credentials and unrelated personal details out of public copy.
-3. Adapt the editable poster layout and choose a relevant visual. Use the imagegen skill and built-in image tool when a new raster illustration helps; typeset text and place the original logo separately for accuracy. Reusing suitable existing artwork is fine. Save PNG, self-contained SVG and any new art/prompt under a descriptive event folder in `output/`.
-4. Render and inspect the final poster for text accuracy, readable hierarchy, clipping and logo clear space. Check it against the event facts. Save the final caption as UTF-8 text.
-5. Archive the final images and caption using the helper below. Keep one event per note, include the source link, status and appropriate `[[References/IxDF]]` link. Preserve user edits. Never overwrite a conflicting note: inspect and make a deliberate revision or a new version.
-6. Verify saved files and every embedded image path. Return the poster preview and links to the actual Obsidian note and PNG.
+Use the confirmed name throughout this event, including follow-up revisions. Never infer a group from an earlier event, a venue, a time zone, a file path or the examples below. The organising group and event location can differ, especially for online meetups.
 
-Only draft by default. Do not post, schedule or send to LinkedIn unless Kathy explicitly requests that action. If a published reference cannot be read, distinguish the archived draft from the published version.
+## Prepare the requested materials
+
+1. **Verify the event.** Read the supplied meetup page. If no link was supplied, ask for it after confirming the group. Check the organiser, title, date, start and end times, time zone, venue or platform, price and membership requirements. Resolve any mismatch with the leader. Preserve the registration URL exactly, including query parameters.
+2. **Use the group’s resources.** Follow the active workspace’s instructions, production rules and filing conventions. Use the group’s supplied brand guidelines, original IxDF logo and editable templates where available. Ask for any essential missing asset before finalising branded artwork. Keep drafts in an event folder in the current workspace if no other location is specified.
+3. **Draft the caption.** Write concise British English by default, using the confirmed group’s name and voice. Open with something specific about the event, explain what participants will do, then give the practical details and registration link. Keep private meeting credentials out of public copy. Never invent speakers, agendas, prices or claims.
+4. **Create the poster.** Show the confirmed group name separately from the venue or online platform. Choose a suitable visual, reusing artwork or generating an illustration if useful. Typeset the text and place the original logo separately. Check facts, legibility, clipping, contrast and logo clear space in the rendered poster. Save the PNG, self-contained SVG and any new art or prompt alongside the UTF-8 caption.
+5. **Archive and deliver.** Use the helper below when the leader has configured or requested an Obsidian archive. Confirm the vault path if it is unclear and read its applicable `AGENTS.md` before writing. Verify each attachment and return the poster preview and links to the files and note actually created.
+
+Respect a narrower request, such as a caption only. Prepare drafts by default. Posting, scheduling or sending to LinkedIn requires an explicit request from the Local Leader. Keep archived drafts distinct from verified publications.
 
 ## Archive helper
 
-`scripts/archive_event.py MANIFEST.json --vault VAULT_PATH` copies assets and creates the note. Run it first against a staging folder when preparing an external write; it refuses conflicting existing content. Identical repeats are safe.
-
-The manifest lives beside the event deliverables. Paths below are relative to its folder. Use the actual source filename and a descriptive safe destination name.
+Save a JSON manifest beside the deliverables. Use the confirmed full group name for `local_group` and at the start of `note_name`. Use the actual event title, dates, registration URL and relative filenames. The following fictional example illustrates the format only.
 
 ```json
 {
+  "local_group": "IxDF London",
   "created": "2026-10-29",
   "event_date": "2026-11-06",
-  "title": "IxDF Shanghai: Learning, Life & Finding Our Own Way",
-  "note_name": "IxDF Shanghai - 2026-11-06 - Learning, Life & Finding Our Own Way",
-  "source_url": "https://ixdf.org/meetups/...",
+  "title": "Designing for Everyday Journeys",
+  "note_name": "IxDF London - 2026-11-06 - Designing for Everyday Journeys",
+  "source_url": "https://ixdf.org/meetups/example",
   "status": "draft",
   "caption_file": "linkedin-caption.txt",
   "assets": [
-    {"file": "poster.png", "name": "poster.png", "label": "海报", "embed": true},
-    {"file": "poster.svg", "name": "poster.svg", "label": "可编辑源文件", "embed": false}
+    {"file": "poster.png", "label": "Poster", "embed": true},
+    {"file": "poster.svg", "label": "Editable source", "embed": false}
   ]
 }
 ```
 
-Optional `notice` records uncertainty about a published version; optional `published_url` links a confirmed user-published post. The helper is deterministic archival only: Codex still verifies facts, creates content and visually reviews the poster.
+Use `notice` for uncertainty about publication and `published_url` for a confirmed post. Each asset can specify a safe destination filename with `name`.
+
+Run `python3 scripts/archive_event.py MANIFEST.json --vault VAULT_PATH` from the skill directory. Try a staging folder first and inspect the note and links before using the intended vault. The helper saves one note at the vault root and assets under `Attachments/<local_group> - YYYY-MM-DD/`. Identical repeats are safe. If existing files differ, inspect the conflict and preserve the leader’s edits.

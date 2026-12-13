@@ -1,4 +1,4 @@
 interface:
-  display_name: "IxDF 活动宣传"
-  short_description: "从活动链接生成英文海报与领英文案，并自动归档到 Obsidian"
-  default_prompt: "使用 $ixdf-event-promo，将这个 IxDF 活动链接制作为英文海报和 LinkedIn 文案，并存入我的 Obsidian。"
+  display_name: "IxDF Event Promo · 活动宣传"
+  short_description: "先确认主办的 IxDF 地方小组，再为 Local Leaders 制作 LinkedIn 文案和海报"
+  default_prompt: "使用 $ixdf-event-promo，先问我这场活动由哪个 IxDF 地方小组主办，等我确认后再根据活动链接制作英文 LinkedIn 文案和品牌海报。"
