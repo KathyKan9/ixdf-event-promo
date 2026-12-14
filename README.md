@@ -6,6 +6,8 @@
 
 **One IxDF meetup link, a poster and a banner.** This Codex skill helps IxDF Local Leaders create a portrait poster for LinkedIn and a wide banner for the IxDF event page.
 
+[Download the annotatable README (HTML)](https://github.com/KathyKan9/ixdf-event-promo/releases/download/readme-review/ixdf-event-promo-readme-review.html) and open it in a browser to leave notes on selected text.
+
 ### How to use it
 
 Paste the meetup link into Codex with a prompt like this one.
@@ -36,6 +38,8 @@ Provide your group’s original IxDF logo and brand guidelines or keep them in t
 ## 中文
 
 **一个 IxDF 活动链接，Poster + Banner。** 这款 Codex 技能帮助 IxDF Local Leaders（地方小组负责人）制作 LinkedIn 竖版海报和 IxDF 活动页横幅。
+
+下载[圣诞树批注版 README（HTML）](https://github.com/KathyKan9/ixdf-event-promo/releases/download/readme-review/ixdf-event-promo-readme-review.html)，在浏览器中打开即可选字批注。
 
 ### 如何使用
 
