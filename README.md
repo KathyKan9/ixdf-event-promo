@@ -1,69 +1,98 @@
 # IxDF Event Promo
 
-[English](#english) | [中文](#中文)
+[English](#english) · [中文](#中文)
 
 ## English
 
-**One IxDF meetup link, a poster and a banner.** This Codex skill helps IxDF Local Leaders create a portrait poster for LinkedIn and a wide banner for the IxDF event page.
+**Input** · IxDF meetup link + reference image  
+**Output** · Social media poster + IxDF event banner (PNG)
 
-[Download the annotatable README (HTML)](https://github.com/KathyKan9/ixdf-event-promo/releases/download/readme-review/ixdf-event-promo-readme-review.html) and open it in a browser to leave notes on selected text.
+I made this skill for [IxDF](https://ixdf.org/why-learn-design-with-ixdf?r=qianqian-kan "My IxDF membership referral link") Local Leaders organising meetups with limited time or a small budget. It handles image sizes, logo placement and the layout of the date, time and venue. **You choose the idea, the words and the visual style.**
 
-### How to use it
+### Installation
 
-Paste the meetup link into Codex with a prompt like this one.
+Send this to an AI agent that supports skills and can create images.
 
 ```text
-Use $ixdf-event-promo to create a poster and banner for this event.
-[Paste the IxDF meetup link here]
+Install the skill from https://github.com/KathyKan9/ixdf-event-promo
 ```
 
-Codex opens the meetup page and uses the IxDF Local Group listed under **Presented by**. It also checks the title, date, time, time zone and venue or online format. If essential details are still missing or conflicting, Codex asks for the relevant information or a screenshot. Revisions to the same event use the group already identified.
+Your agent reads the design rules in [SKILL.md](https://github.com/KathyKan9/ixdf-event-promo/blob/main/SKILL.md). You only need to share your group’s original IxDF logo and brand guidelines if they’re missing from the project.
 
-### You receive two PNG images
+### Usage
 
-| Image | Default size | Design |
-| --- | --- | --- |
-| LinkedIn poster | 1080 × 1350 px (4:5) | A portrait layout with a clear title, main visual, host group and practical details that are easy to read on a phone. |
-| IxDF website banner | 1920 × 720 px (8:3) | A wide layout with the title, group name and illustration clear of the cropping edges. The event page handles registration. |
+Send the meetup link and reference image together. Here’s how a conversation with your agent might go.
 
-The two images share a visual theme, with a composition designed for each format. For a coffee meetup, the poster might place a coffee pot below the title and the time and venue at the bottom. The banner could place the title on the left and the illustration on the right.
+- “Make a poster for this meetup using the attached image as a reference.”
+- “Keep the time and venue on the poster. Just make them easier to see.”
+- “Now make a banner for the IxDF event page.”
 
-Provide your group’s original IxDF logo and brand guidelines or keep them in the current project. You can include a template or specify different dimensions with your link. Codex checks the exported images and returns previews and file links. You can also request just one format.
+### How it works
 
-### Skill files
+- The agent reads **Presented by** on the meetup page to identify your Local Group. It checks the event details and asks only about missing or conflicting information.
+- It adapts the same visual idea to **two layouts**. You can share a template, specify a size or request just one image.
+- Review the drafts and say **what to keep and what to change**. The agent checks the PNGs and returns previews and file links.
 
-- [SKILL.md](SKILL.md) covers reading the event page, identifying the Local Group, design and export checks.
-- [agents/openai.yaml](agents/openai.yaml) defines the Codex display name, description and suggested prompt.
+| PNG | Default size |
+| --- | --- |
+| Social media poster | 1080 × 1350 px (4:5) |
+| IxDF event banner | 1920 × 720 px (8:3) |
+
+### Examples
+
+| Poster draft | IxDF banner draft |
+| --- | --- |
+| ![An early poster with the moka pot and a joining instruction, but no time or venue.](examples/coffee-poster-draft.webp) | ![The wide banner places the event details on the left and the same illustration on the right.](examples/coffee-banner-draft.png) |
+
+
+### Related skill
+
+[IxDF LinkedIn Copy](https://github.com/KathyKan9/ixdf-linkedin-copy) helps you write invitations and recaps. Event Promo handles the artwork.
 
 ## 中文
 
-**一个 IxDF 活动链接，Poster + Banner。** 这款 Codex 技能帮助 IxDF Local Leaders（地方小组负责人）制作 LinkedIn 竖版海报和 IxDF 活动页横幅。
+**输入** · IxDF 活动链接 + 参考图  
+**输出** · 社交媒体海报 + IxDF 活动页横幅（PNG）
 
-下载[圣诞树批注版 README（HTML）](https://github.com/KathyKan9/ixdf-event-promo/releases/download/readme-review/ixdf-event-promo-readme-review.html)，在浏览器中打开即可选字批注。
+这款技能适合时间或预算有限的 [IxDF](https://ixdf.org/why-learn-design-with-ixdf?r=qianqian-kan "我的 IxDF 会员推荐链接") Local Leaders（地方小组负责人）。它会按规范设置图片尺寸、摆放 Logo，排好日期、时间和地点。**活动想传达什么、用什么图、怎么说，都由你来定。**
 
-### 如何使用
+### 安装
 
-在 Codex 中粘贴活动链接，并输入以下提示词。
+选一个支持安装技能、能制作图片的 AI Agent，把这句话发给它。
 
 ```text
-请用 $ixdf-event-promo 为这场活动制作海报和横幅。
-[粘贴 IxDF 活动链接]
+请帮我安装这个技能 https://github.com/KathyKan9/ixdf-event-promo
 ```
 
-Codex 会打开活动页，读取 **Presented by** 栏里的 IxDF 主办小组，并核对标题、日期、时间、时区和地点或线上形式。只有影响成品的信息仍然缺失或有冲突时，才会请你补充相关资料或截图。修改同一场活动的图片时，会沿用已识别的小组。
+安装后，Agent 会读取 [SKILL.md](https://github.com/KathyKan9/ixdf-event-promo/blob/main/SKILL.md) 里的制图规则。如果项目里还没有小组用的 IxDF 原版 Logo 和品牌规范，一并发给它。
 
-### 你会收到两张 PNG 图片
+### 使用
 
-| 图片 | 默认尺寸 | 画面重点 |
-| --- | --- | --- |
-| LinkedIn 竖版海报 | 1080 × 1350 像素（4:5） | 突出主题、主视觉、主办小组和参加活动所需的信息，方便在手机上阅读。 |
-| IxDF 官网横幅 | 1920 × 720 像素（8:3） | 为宽屏重新编排标题、小组名称和插画，给页面裁切留出空间。报名由活动页承接。 |
+把活动链接和参考图一起发给 Agent。你可以像这样分几次说。
 
-两张图共用同一套视觉元素，分别排版。比如一场咖啡交流会，竖版海报可以把咖啡壶插画放在标题下方，底部列出时间和地点。横幅则可以把标题放在左侧，插画移到右侧。
+- “参考这张图，帮我做一张这场活动的海报。”
+- “时间和地点还是要保留的，只是想让它们更清楚一些。”
+- “再做一张放在 IxDF 活动页上的横幅。”
 
-请提供小组使用的 IxDF 原版标志和品牌规范，或将它们放在当前项目中。如果已有模板或指定尺寸，可以随链接一并提供。技能会检查导出的图片，并返回预览和文件链接。只需要其中一张时，直接说明即可。
+### 它怎么做
 
-### 技能文件
+- Agent 从活动页的 **Presented by** 读取主办小组，核对活动信息。只有关键信息缺失或冲突时才会询问。
+- 海报和横幅沿用同一个创意，**竖版和横版分别排版**。你可以提供模板、指定尺寸，也可以只做一张。
+- 看过草稿后，告诉 Agent **哪些要保留、哪些要改**。它会检查导出的 PNG，附上预览和文件链接。
 
-- [SKILL.md](SKILL.md) 说明如何读取活动页、识别主办小组、设计两种版式并检查导出文件。
-- [agents/openai.yaml](agents/openai.yaml) 定义 Codex 中的显示名称、简介和建议提示词。
+| PNG 图片 | 默认尺寸 |
+| --- | --- |
+| 社交媒体竖版海报 | 1080 × 1350 像素（4:5） |
+| IxDF 活动页横幅 | 1920 × 720 像素（8:3） |
+
+### 案例 
+
+
+| 竖版海报草稿 | IxDF 活动页横幅草稿 |
+| --- | --- |
+| ![海报上有摩卡壶和入群提示，却找不到时间和地点。](examples/coffee-poster-draft.webp) | ![横幅左侧是活动信息，右侧是同一幅摩卡壶插画。](examples/coffee-banner-draft.png) |
+
+ 
+### 搭配使用
+
+Event Promo 负责做图。写活动邀请或回顾时，可以用 [IxDF LinkedIn Copy](https://github.com/KathyKan9/ixdf-linkedin-copy)。
