@@ -15,11 +15,7 @@ Use $ixdf-event-promo to create a poster and banner for this event.
 [Paste the IxDF meetup link here]
 ```
 
-Codex asks one question before starting each new event.
-
-> Which IxDF Local Group is organising this event? Please share the city, region or full group name.
-
-If you have already named the group, Codex asks you to confirm it. Once you reply, it reads the event page and checks the title, date, time, time zone and venue. It keeps the organising group separate from the location and remembers your answer for revisions to the same event.
+Codex opens the meetup page and uses the IxDF Local Group listed under **Presented by**. It also checks the title, date, time, time zone and venue or online format. If essential details are still missing or conflicting, Codex asks for the relevant information or a screenshot. Revisions to the same event use the group already identified.
 
 ### You receive two PNG images
 
@@ -34,7 +30,7 @@ Provide your group’s original IxDF logo and brand guidelines or keep them in t
 
 ### Skill files
 
-- [SKILL.md](SKILL.md) covers group confirmation, event details, design and export checks.
+- [SKILL.md](SKILL.md) covers reading the event page, identifying the Local Group, design and export checks.
 - [agents/openai.yaml](agents/openai.yaml) defines the Codex display name, description and suggested prompt.
 
 ## 中文
@@ -50,11 +46,7 @@ Provide your group’s original IxDF logo and brand guidelines or keep them in t
 [粘贴 IxDF 活动链接]
 ```
 
-每场新活动开始前，Codex 都会先问你一个问题。
-
-> 这场活动由哪个 IxDF 地方小组主办？请告诉我城市、地区或小组全名。
-
-如果你已写明小组名称，Codex 会请你确认。收到回复后，它会读取活动页，核对标题、日期、时间、时区和地点。主办小组与活动地点会分开处理。修改同一场活动的图片时，无需重复确认小组。
+Codex 会打开活动页，读取 **Presented by** 栏里的 IxDF 主办小组，并核对标题、日期、时间、时区和地点或线上形式。只有影响成品的信息仍然缺失或有冲突时，才会请你补充相关资料或截图。修改同一场活动的图片时，会沿用已识别的小组。
 
 ### 你会收到两张 PNG 图片
 
@@ -69,5 +61,5 @@ Provide your group’s original IxDF logo and brand guidelines or keep them in t
 
 ### 技能文件
 
-- [SKILL.md](SKILL.md) 说明小组确认、活动核实、双版式设计和导出检查流程。
+- [SKILL.md](SKILL.md) 说明如何读取活动页、识别主办小组、设计两种版式并检查导出文件。
 - [agents/openai.yaml](agents/openai.yaml) 定义 Codex 中的显示名称、简介和建议提示词。

@@ -1,24 +1,17 @@
 ---
 name: ixdf-event-promo
-description: Create a portrait LinkedIn event poster and a wide IxDF website banner from an IxDF meetup link for Local Leaders. Confirm the organising Local Group first. Use for event artwork, including revisions to either image.
+description: Create a portrait LinkedIn event poster and a wide IxDF website banner from an IxDF meetup link for Local Leaders. Identify the organising Local Group from the meetup page. Use for event artwork, including revisions to either image.
 ---
 
 # IxDF event poster and banner
 
 The input is an IxDF event link. Deliver two PNG images by default, a portrait poster for LinkedIn and a landscape banner for the IxDF event page. Keep wording to what appears on the artwork. Separate post copy, note-taking and publication are outside this skill.
 
-## Confirm the Local Group first
+## Read the event page
 
-For each new event, ask the leader in their language and wait for the answer before opening the link or starting design work.
+Open the supplied IxDF meetup link first. If the link is missing for a new event, ask for it. Use the Local Group named under “Presented by” or linked from “View Local Group”. If that section is unavailable, check the event page’s breadcrumb for an explicit Local Group link. Use the group’s published name and continue without asking for confirmation. “Hosted By” lists individual hosts, and the venue is a separate event detail. Reuse the group already identified when revising artwork for the same event.
 
-- English — “Which IxDF Local Group is organising this event? Please share the city, region or full group name.”
-- 中文 — “这场活动由哪个 IxDF 地方小组主办？请告诉我城市、地区或小组全名。”
-
-If the request already names a group, ask the leader to confirm that name. A city or region alone is enough when unambiguous. Preserve its spelling and use the IxDF prefix once. Reuse the confirmed group for revisions to this event. Do not infer the organiser from a previous event, venue, time zone or workspace.
-
-## Check the event page
-
-Read the supplied IxDF meetup link after confirmation. If it is missing, ask for the link. If the page is inaccessible, ask for the event details or a screenshot. Verify the organiser, event title, date, start and end times, time zone and venue or online format. Keep the organiser distinct from the venue. Resolve conflicting details that affect the artwork with the leader.
+Check the event title, date, start and end times, time zone and venue or online format. If the page is inaccessible or details are unclear, use any event information the leader has already supplied. Ask for the relevant event details or a screenshot only if information needed for the artwork is still missing or conflicting.
 
 Use the leader’s requested language, with British English as the default for English text. Only show confirmed public information. Omit private meeting links, passcodes and unverified offers. Preserve the complete supplied registration URL, including query parameters, if used in a link or QR code.
 

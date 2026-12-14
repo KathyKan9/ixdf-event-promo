@@ -1,4 +1,4 @@
 interface:
   display_name: "IxDF Poster & Banner · 活动海报与横幅"
   short_description: "从 IxDF 活动链接制作 LinkedIn 竖版海报和 IxDF 官网横幅"
-  default_prompt: "使用 $ixdf-event-promo，先问我哪个 IxDF 地方小组主办这场活动，等我确认后，再根据活动链接制作 LinkedIn 竖版海报和 IxDF 官网横幅两张 PNG 图片。"
+  default_prompt: "使用 $ixdf-event-promo，直接读取活动页上的主办小组和活动信息，然后制作 LinkedIn 竖版海报和 IxDF 官网横幅两张 PNG 图片。"
